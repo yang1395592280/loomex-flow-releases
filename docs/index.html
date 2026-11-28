@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loomex Flow — 为 Apple Silicon 打造的 macOS 原生效率套件</title>
+  <meta name="description" content="一个原生 Swift 应用，按需替代 10+ 个常驻菜单栏的 macOS 效率插件。集成经典启动台、Alt+Tab 窗口预览、超级右键、鼠标平滑、截图贴图、剪贴板、存储清理与日历黄历等 16+ 模块。" />
+  <meta property="og:title" content="Loomex Flow — macOS 原生全能效率套件" />
+  <meta property="og:description" content="经典启动台、窗口预览切换、超级右键、鼠标平滑、截图贴图、剪贴板……一个原生 App 按需开关，纯本地运行。" />
+  <meta property="og:image" content="assets/icon-512.png" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Loomex Flow 首页">
+        <img src="assets/icon-256.png" alt="Loomex Flow 图标" class="brand-icon" />
+        <span class="brand-name">Loomex Flow</span>
+        <span class="version-pill" id="nav-version">v0.1.29</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#highlights">核心亮点</a>
+        <a href="#modules">全部模块</a>
+        <a href="#install">安装指南</a>
+        <a href="#changelog">更新日志</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" title="切换深色/浅色外观" aria-label="切换深色/浅色外观">
+          <span class="theme-icon" id="theme-icon">☀️</span>
+        </button>
+        <a class="btn btn-primary btn-sm" id="nav-download-btn" href="https://github.com/yang1395592280/loomex-flow-releases/releases/latest" target="_blank" rel="noopener">
+          免费下载
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-badge-row">
+          <span class="hero-pill">
+            <span class="pulse-dot"></span>
+            <span id="hero-release-label">最新版本 v0.1.29 · 支持应用内一键热更新</span>
+          </span>
+        </div>
+
+        <h1 class="hero-title">
+          一个原生 App，<br />
+          替代 <span class="gradient-text">10+ 个</span> macOS 效率插件
+        </h1>
+
+        <p class="hero-subtitle">
+          专为 Apple Silicon 打造的 Swift 原生桌面交互套件。集成经典启动台、窗口预览切换、超级右键、鼠标平滑、截图贴图、剪贴板、存储清理与日历黄历等 16+ 模块——按需开启，纯本地运行，还你清爽菜单栏。
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" id="hero-download-btn" href="https://github.com/yang1395592280/loomex-flow-releases/releases/latest" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="hero-download-text">免费下载 macOS 版 (.dmg)</span>
+          </a>
+          <a class="btn btn-secondary btn-lg" href="#install">
+            首次打开指南
+          </a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/yang1395592280/loomex-flow-releases/releases" target="_blank" rel="noopener">
+            GitHub Releases →
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span> Apple Silicon (M1 – M4)</span>
+          <span class="sep">·</span>
+          <span>macOS 13.0 Ventura 及以上</span>
+          <span class="sep">·</span>
+          <span>原生 Swift / AppKit</span>
+          <span class="sep">·</span>
+          <span>100% 本地运行 · 无广告</span>
+        </div>
+
+        <!-- Interactive macOS Showcase Stage -->
+        <div class="showcase-shell">
+          <div class="showcase-tabs" role="tablist" aria-label="核心功能预览切换">
+            <button class="showcase-tab active" role="tab" aria-selected="true" data-demo="launcher">经典启动台</button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-demo="switcher">⌥Tab 窗口预览</button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-demo="finder">超级右键</button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-demo="mouse">鼠标增强</button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-demo="control">统一模块中心</button>
+          </div>
+
+          <div class="mac-frame">
+            <div class="mac-menubar">
+              <div class="menubar-left">
+                <span class="apple-mark"></span>
+                <strong>Loomex Flow</strong>
+                <span>文件</span>
+                <span>编辑</span>
+                <span>显示</span>
+              </div>
+              <div class="menubar-right">
+                <span class="mb-stat">CPU 14%</span>
+                <span class="mb-stat">↓ 4.2 MB/s</span>
+                <span class="mb-icon-pill">
+                  <img src="assets/icon-256.png" alt="" />
+                </span>
+                <span>周六 13:30</span>
+              </div>
+            </div>
+
+            <div class="mac-stage" id="mac-stage">
+              <!-- Demo 1: Classic Launchpad -->
+              <div class="demo-panel active" data-panel="launcher">
+                <div class="demo-launcher">
+                  <div class="launcher-search">
+                    <span class="search-glyph">⌕</span>
+                    <span class="search-query" id="demo-search-text">weixin</span>
+                    <span class="search-hint">支持中文 / 英文 / 拼音全拼与首字母</span>
+                  </div>
+                  <div class="launcher-grid">
+                    <div class="app-tile highlighted">
+                      <div class="tile-icon tile-green">💬</div>
+                      <span>微信</span>
+                    </div>
+                    <div class="app-tile">
+                      <div class="tile-icon tile-blue">🧭</div>
+                      <span>Safari</span>
+                    </div>
+                    <div class="app-tile">
+                      <div class="tile-icon tile-purple">⚡</div>
+                      <span>Xcode</span>
+                    </div>
+                    <div class="app-tile">
+                      <div class="tile-icon tile-orange">🧮</div>
+                      <span>计算器</span>
+                    </div>
+                    <div class="app-tile">
+                      <div class="tile-icon tile-teal">📝</div>
+                      <span>备忘录</span>
+                    </div>
+                    <div class="app-tile">
+                      <div class="tile-icon tile-indigo">📁</div>
+                      <span>开发工具</span>
+                    </div>
+                  </div>
+                  <p class="demo-caption">经典网格与文件夹体验回归，打开即可盲打拼音秒开应用，支持延迟防误拖、排序撤销与旧布局无损导入。</p>
+                </div>
+              </div>
+
+              <!-- Demo 2: Window Switcher -->
+              <div class="demo-panel" data-panel="switcher">
+                <div class="demo-switcher">
+                  <div class="switcher-hud">
+                    <div class="win-card selected">
+                      <div class="win-thumb thumb-code">
+                        <div class="thumb-dots"><i></i><i></i><i></i></div>
+                        <div class="thumb-lines"><span></span><span class="short"></span><span></span></div>
+                      </div>
+                      <div class="win-label"><span>⚡</span> Xcode — LoomexFlow.xcodeproj</div>
+                    </div>
+                    <div class="win-card">
+                      <div class="win-thumb thumb-web">
+                        <div class="thumb-dots"><i></i><i></i><i></i></div>
+                        <div class="thumb-blocks"><div></div><div></div></div>
+                      </div>
+                      <div class="win-label"><span>🧭</span> Safari — GitHub Releases</div>
+                    </div>
+                    <div class="win-card">
+                      <div class="win-thumb thumb-chat">
+                        <div class="thumb-dots"><i></i><i></i><i></i></div>
+                        <div class="thumb-lines"><span class="short"></span><span></span></div>
+                      </div>
+                      <div class="win-label"><span>💬</span> 微信 — 产品内测群</div>
+                    </div>
+                  </div>
+                  <p class="demo-caption">按下 <code>⌥Tab</code> 即刻呈现窗口级实时缩略图，按最近使用顺序切换，支持鼠标直点或局部映射系统原生 <code>⌘Tab</code>。</p>
+                </div>
+              </div>
+
+              <!-- Demo 3: Finder Super Right-Click -->
+              <div class="demo-panel" data-panel="finder">
+                <div class="demo-finder">
+                  <div class="finder-window">
+                    <div class="finder-sidebar">
+                      <div class="sb-item active">桌面</div>
+                      <div class="sb-item">文稿</div>
+                      <div class="sb-item">下载</div>
+                      <div class="sb-item">外接磁盘</div>
+                    </div>
+                    <div class="finder-body">
+                      <div class="context-menu">
+                        <div class="ctx-item">打开</div>
+                        <div class="ctx-sep"></div>
+                        <div class="ctx-item ctx-accent">📄 新建 TXT 文档</div>
+                        <div class="ctx-item ctx-accent">📋 复制当前目录路径</div>
+                        <div class="ctx-item ctx-accent">🔗 拷贝当前文件路径</div>
+                        <div class="ctx-item ctx-accent">⌘ 在此处打开终端</div>
+                        <div class="ctx-sep"></div>
+                        <div class="ctx-item muted">快速操作（支持外接磁盘） ▸</div>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="demo-caption">原生 Finder Sync 扩展 + 系统快速操作，系统盘与外接硬盘均可一键新建文件、复制完整路径或直接拉起终端。</p>
+                </div>
+              </div>
+
+              <!-- Demo 4: Mouse Enhancement -->
+              <div class="demo-panel" data-panel="mouse">
+                <div class="demo-mouse">
+                  <div class="bento-mini-grid">
+                    <div class="mini-card">
+                      <div class="mini-head"><span>平滑滚轮引擎</span><span class="mini-on">已开启</span></div>
+                      <div class="mini-bar"><span style="width: 72%"></span></div>
+                      <small>速度 1.2x · 惯性阻尼丝滑流畅</small>
+                    </div>
+                    <div class="mini-card">
+                      <div class="mini-head"><span>滚动方向独立反转</span><span class="mini-on">已开启</span></div>
+                      <small>外接鼠标自然滚轮与触控板互不冲突</small>
+                    </div>
+                    <div class="mini-card">
+                      <div class="mini-head"><span>侧键快捷映射</span><span class="mini-on">Button 3/4</span></div>
+                      <small>自定义后退/前进、调度中心、切换空间或唤起启动台</small>
+                    </div>
+                    <div class="mini-card">
+                      <div class="mini-head"><span>按应用独立规则</span><span class="mini-on">Bundle ID</span></div>
+                      <small>为微信、IDE、设计软件单独指定滚轮与按键行为</small>
+                    </div>
+                  </div>
+                  <p class="demo-caption">告别外接鼠标生硬顿挫，内置参考 Mos 的平滑滚动曲线，支持侧键映射、自由拖拽手势与按应用例外规则。</p>
+                </div>
+              </div>
+
+              <!-- Demo 5: Control Center -->
+              <div class="demo-panel" data-panel="control">
+                <div class="demo-control">
+                  <div class="control-bento">
+                    <div class="cb-card">
+                      <strong>模块中心</strong>
+                      <span>16+ 原生模块独立开关，不用不启动监听</span>
+                    </div>
+                    <div class="cb-card">
+                      <strong>权限中心</strong>
+                      <span>辅助功能 / 输入监控 / 录屏状态一目了然</span>
+                    </div>
+                    <div class="cb-card">
+                      <strong>快捷键中心</strong>
+                      <span>可视化录入与全局冲突检测</span>
+                    </div>
+                    <div class="cb-card">
+                      <strong>在线热更新</strong>
+                      <span>自动校验 SHA256，一键升级无需手动搬运</span>
+                    </div>
+                  </div>
+                  <p class="demo-caption">提供「控制中心 Bento」与「极光视界」双套原生视觉风格，深色 / 浅色 / 跟随系统自由切换。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pain Point Comparison -->
+    <section class="section" id="highlights">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">为什么选择统一原生套件</span>
+          <h2>告别菜单栏爆满与后台内存焦虑</h2>
+          <p>很多 Mac 用户为了补齐系统小缺憾，不知不觉装了七八个常驻工具。Loomex Flow 把它们统一进同一个轻量原生架构。</p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card compare-old">
+            <div class="compare-badge">以前：拼装 8+ 个零散插件</div>
+            <ul>
+              <li>菜单栏塞满一排图标，刘海屏直接遮挡找不到入口</li>
+              <li>每个工具各自申请辅助功能与录屏权限，维护繁琐</li>
+              <li>多套 Electron / 独立常驻进程叠加，待机内存居高不下</li>
+              <li>快捷键彼此打架，更新方式五花八门，换机重装耗时</li>
+            </ul>
+          </div>
+
+          <div class="compare-card compare-new">
+            <div class="compare-badge accent">现在：Loomex Flow 原生统一架构</div>
+            <ul>
+              <li>一个常驻菜单栏入口，左键 Bento 控制中心、右键快捷菜单</li>
+              <li>共享底层窗口与事件服务，统一「权限中心」与冲突检测</li>
+              <li>纯 Swift / AppKit / SwiftUI 编写，未开启模块不启动监听</li>
+              <li>统一配置与自动备份，支持应用内一键检查更新与校验</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Module Matrix -->
+    <section class="section" id="modules">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">按需启停 · 拒绝臃肿</span>
+          <h2>16+ 原生效率模块一览</h2>
+          <p>所有模块均可在「模块中心」随时开关。你可以只开最常用的两三个，也可以按工作流逐步解锁。</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="模块分类筛选">
+          <button class="filter-btn active" data-filter="all">全部模块</button>
+          <button class="filter-btn" data-filter="interaction">桌面交互</button>
+          <button class="filter-btn" data-filter="productivity">效率工具</button>
+          <button class="filter-btn" data-filter="system">系统与存储</button>
+          <button class="filter-btn" data-filter="daily">日常与进阶</button>
+        </div>
+
+        <div class="module-grid" id="module-grid">
+          <article class="module-card featured" data-cat="interaction">
+            <div class="module-top"><span class="m-icon">🧩</span><span class="m-tag">主打</span></div>
+            <h3>经典启动台</h3>
+            <p>回归经典网格与文件夹体验，支持中文名、拼音全拼与首字母秒搜、排序撤销及旧布局只读预览导入。</p>
+          </article>
+
+          <article class="module-card featured" data-cat="interaction">
+            <div class="module-top"><span class="m-icon">🪟</span><span class="m-tag">主打</span></div>
+            <h3>窗口切换</h3>
+            <p><code>⌥Tab</code> 窗口级实时缩略图预览与 MRU 排序，支持键盘循环、鼠标直点，也支持局部映射系统原生 <code>⌘Tab</code>。</p>
+          </article>
+
+          <article class="module-card featured" data-cat="productivity">
+            <div class="module-top"><span class="m-icon">🖱️</span><span class="m-tag">主打</span></div>
+            <h3>超级右键</h3>
+            <p>原生访达扩展 + 系统快速操作：一键新建 TXT（重名自动编号）、复制目录/文件完整路径、在此处打开终端。</p>
+          </article>
+
+          <article class="module-card featured" data-cat="interaction">
+            <div class="module-top"><span class="m-icon">🐭</span><span class="m-tag">主打</span></div>
+            <h3>鼠标增强</h3>
+            <p>丝滑平滑滚轮、垂直/水平滚轮独立反转、侧键映射（后退/前进/调度中心/切空间）与按应用规则。</p>
+          </article>
+
+          <article class="module-card featured" data-cat="productivity">
+            <div class="module-top"><span class="m-icon">📸</span><span class="m-tag">主打</span></div>
+            <h3>截图录屏与贴图</h3>
+            <p>区域截图、桌面贴图置顶、滚动长截图与轻量录屏，满足日常沟通与文档编写高频需求。</p>
+          </article>
+
+          <article class="module-card featured" data-cat="productivity">
+            <div class="module-top"><span class="m-icon">📋</span><span class="m-tag">主打</span></div>
+            <h3>剪贴板历史</h3>
+            <p><code>⌥V</code> 快速呼出近期复制的文本与图片，支持自定义面板样式与尺寸，全部数据纯本地保存。</p>
+          </article>
+
+          <article class="module-card" data-cat="interaction">
+            <div class="module-top"><span class="m-icon">⚓</span><span class="m-tag">交互</span></div>
+            <h3>Dock 增强</h3>
+            <p>再次单击前台应用的 Dock 图标即可一键隐藏或最小化窗口，支持会话恢复与按应用排除列表。</p>
+          </article>
+
+          <article class="module-card" data-cat="productivity">
+            <div class="module-top"><span class="m-icon">⌨️</span><span class="m-tag">效率</span></div>
+            <h3>输入法自动切换</h3>
+            <p>按应用绑定默认中英文输入法（如终端/IDE 自动切英文，聊天软件自动切中文），切换窗口零心智负担。</p>
+          </article>
+
+          <article class="module-card" data-cat="productivity">
+            <div class="module-top"><span class="m-icon">✨</span><span class="m-tag">效率</span></div>
+            <h3>划词处理</h3>
+            <p>选中文字即刻唤起轻量操作浮条，加速复制、搜索与文本处理动作。</p>
+          </article>
+
+          <article class="module-card" data-cat="productivity">
+            <div class="module-top"><span class="m-icon">🖼️</span><span class="m-tag">效率</span></div>
+            <h3>图片工坊</h3>
+            <p>内置轻量本地图片处理，快速完成格式转换、压缩、缩放与常见预处理，无需打开重型软件。</p>
+          </article>
+
+          <article class="module-card" data-cat="system">
+            <div class="module-top"><span class="m-icon">🧹</span><span class="m-tag">系统</span></div>
+            <h3>存储分析与清理</h3>
+            <p>快速扫描大文件、应用缓存与残留目录；内置防误删 <code>.app</code> 护栏与二次删除确认，清理更安心。</p>
+          </article>
+
+          <article class="module-card" data-cat="system">
+            <div class="module-top"><span class="m-icon">📊</span><span class="m-tag">系统</span></div>
+            <h3>状态监控</h3>
+            <p>在菜单栏与主面板直观展示 CPU、内存、网络上下行速率，轻量低开销，随时掌握机器状态。</p>
+          </article>
+
+          <article class="module-card" data-cat="daily">
+            <div class="module-top"><span class="m-icon">📅</span><span class="m-tag">日常</span></div>
+            <h3>日历与黄历</h3>
+            <p>集成农历、节气、法定节假日排班与宜忌黄历，支持同步本地 macOS 系统日历与提醒事项。</p>
+          </article>
+
+          <article class="module-card" data-cat="daily">
+            <div class="module-top"><span class="m-icon">🧘</span><span class="m-tag">健康</span></div>
+            <h3>久坐与护眼提醒</h3>
+            <p>自定义专注与休息周期，温和提醒起身活动与远眺护眼，保护长时间写代码/办公的健康节奏。</p>
+          </article>
+
+          <article class="module-card" data-cat="daily">
+            <div class="module-top"><span class="m-icon">🛡️</span><span class="m-tag">进阶</span></div>
+            <h3>远控防误触</h3>
+            <p>远程桌面连接期间自动守护修饰键与快捷键冲突，支持一键释放卡住的修饰键。</p>
+          </article>
+
+          <article class="module-card" data-cat="daily">
+            <div class="module-top"><span class="m-icon">🔧</span><span class="m-tag">进阶</span></div>
+            <h3>更多极客工作流工具</h3>
+            <p>另包含应用网络分流、AI 账号切换、本地诊断报告与内存峰值日志等进阶效率模块，默认关闭按需开启。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install & Trust Guide -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">30 秒上手</span>
+          <h2>下载与首次打开指南</h2>
+          <p>当前版本为个人独立开发分发，尚未申请 Apple Developer 付费公证，首次打开按下面第 2 步操作一次即可。</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>下载并拖入应用程序</h3>
+            <p>点击下方按钮下载最新的 <code>.dmg</code> 安装包，打开后将 <strong>Loomex Flow.app</strong> 拖入 <code>/Applications</code>（应用程序）文件夹。</p>
+            <a class="btn btn-primary btn-sm step-btn" id="install-download-btn" href="https://github.com/yang1395592280/loomex-flow-releases/releases/latest" target="_blank" rel="noopener">
+              下载最新 DMG
+            </a>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>如提示“已损坏 / 无法验证”</h3>
+            <p>因未做 Apple 商业公证，macOS Gatekeeper 会拦截首次运行。打开「终端」执行下面一行命令解除隔离属性即可正常打开：</p>
+            <div class="code-copy-box">
+              <code id="xattr-cmd">xattr -cr "/Applications/Loomex Flow.app"</code>
+              <button class="copy-btn" type="button" data-copy-target="xattr-cmd">复制</button>
+            </div>
+            <small class="step-note">也可前往「系统设置 → 隐私与安全性」底部点击「仍要打开」。</small>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>按引导开启所需模块与权限</h3>
+            <p>首次启动会弹出 3 步快速引导，挑选常用模块并按需授予「辅助功能 / 输入监控 / 屏幕录制」权限。后续点击右上角菜单栏图标即可随时调整。</p>
+          </div>
+        </div>
+
+        <div class="trust-banner">
+          <div class="trust-item">
+            <strong>🔒 100% 本地运行</strong>
+            <span>不收集应用列表、窗口标题、剪贴板或截图内容</span>
+          </div>
+          <div class="trust-item">
+            <strong>🔄 应用内自动更新</strong>
+            <span>内置 SHA256 校验，新版本点击「检查更新」即可升级</span>
+          </div>
+          <div class="trust-item">
+            <strong>⚖️ GPL-3.0 开源理念</strong>
+            <span>独立开发，明确标注上游参考与版权归属，无广告无捆绑</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Changelog -->
+    <section class="section" id="changelog">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">持续高频迭代</span>
+          <h2>近期更新日志</h2>
+          <p>以下内容自动同步自 GitHub Releases，安装后在菜单栏点击「检查更新」即可无感升级。</p>
+        </div>
+
+        <div class="changelog-list" id="changelog-list">
+          <article class="changelog-item">
+            <div class="cl-head">
+              <span class="cl-tag">v0.1.29</span>
+              <span class="cl-date">最新发布</span>
+            </div>
+            <p>存储分析与清理安全修复与整体 UI 重构：修复大文件定位误将 .app 应用程序归类为安装包的风险并增加防误卸载底层护栏与二次删除确认；整体界面重构为原生 macOS 毛玻璃左侧边栏 + 单层清爽右侧画布。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">常见疑问</span>
+          <h2>你可能关心的问题</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>支持 Intel 芯片的 Mac 吗？最低系统版本要求是多少？</summary>
+            <p>目前构建目标为 <strong>Apple Silicon（M1 / M2 / M3 / M4，arm64 架构）</strong>，要求 <strong>macOS 13.0 Ventura 及以上</strong>系统。暂未提供 Intel (x86_64) 构建。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>为什么软件会请求辅助功能、输入监控或屏幕录制权限？安全吗？</summary>
+            <p>这些权限是 macOS 系统对全局交互工具的硬性要求：辅助功能用于窗口切换与 Dock 点击控制，输入监控用于监听快捷键和鼠标滚轮/侧键，屏幕录制仅用于截取窗口预览缩略图与你主动触发的截图功能。<strong>Loomex Flow 纯本地运行，不会上传任何屏幕画面、按键记录或剪贴板数据</strong>，未开启对应模块时也不会触发监听。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>功能这么多，常驻后台会不会很卡、很吃内存？</summary>
+            <p>不会。Loomex Flow 采用原生 Swift / AppKit 编写，并且所有模块都支持独立开关——关闭的模块不会创建事件监听或常驻缓存；窗口切换与 Dock 增强共享同一套底层窗口服务，内置内存监控日志帮助你随时查看占用情况。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>为什么打开时提示“应用已损坏”或“无法验证开发者”？</summary>
+            <p>这是因为当前阶段尚未购买 Apple Developer 商业证书进行公证，macOS 会默认拦截从互联网下载的未公证应用。只需按上方「安装指南」第 2 步运行 <code>xattr -cr "/Applications/Loomex Flow.app"</code> 即可解除隔离标记正常启动，安装包同时提供 <code>SHA256SUMS.txt</code> 供校验完整性。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>「超级右键」安装后在访达里看不到菜单怎么办？</summary>
+            <p>将 App 放入「应用程序」文件夹并打开后，请前往「系统设置 → 通用 → 登录项与扩展 → 扩展」启用 <strong>Loomex Flow 超级右键</strong>；如果需要在外接硬盘或独立分区使用，请同时勾选 4 项「快速操作」扩展并重启一次访达（Finder）。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/icon-256.png" alt="" />
+        <div>
+          <strong>Loomex Flow</strong>
+          <p>独立开发的 macOS 原生效率套件 · 与 Apple 及其他参考项目无官方隶属关系。</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/yang1395592280/loomex-flow-releases/releases" target="_blank" rel="noopener">全部版本下载</a>
+        <a href="https://github.com/yang1395592280/loomex-flow-releases/issues" target="_blank" rel="noopener">反馈建议 / Bug</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
